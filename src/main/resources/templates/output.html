@@ -1,0 +1,39 @@
+<!-- src/main/resources/templates/output.html -->
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title th:text="#{app.title}">Thymeleaf課題</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.7;margin:2rem}
+    h1{font-size:2.25rem;margin:.25rem 0 1.25rem 0}
+    h2{font-size:1.5rem;margin:0 0 .75rem 0}
+    a{color:#2563eb;text-decoration:none} a:hover{text-decoration:underline}
+  </style>
+</head>
+<body>
+
+  <h1 th:text="#{app.title}">Thymeleaf課題</h1>
+  <h2 th:text="#{output.heading}">出力画面</h2>
+
+  <!-- 入力された値の表示（空のときの文言も用意） -->
+  <p th:if="${val != null and !#strings.isEmpty(val)}"
+     th:text="#{output.message(${val})}">
+    入力された値は「（サンプル）」です。
+  </p>
+  <p th:unless="${val != null and !#strings.isEmpty(val)}"
+     th:text="#{output.message.empty}">
+    入力が空でした。
+  </p>
+
+  <!-- 入力画面へ戻る：/input?previous={val} -->
+  <p>
+    <a th:href="@{/input(previous=${val})}"
+       th:text="#{output.back}">
+      入力画面へ戻る
+    </a>
+  </p>
+
+</body>
+</html>

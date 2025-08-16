@@ -1,0 +1,42 @@
+<!-- src/main/resources/templates/input.html -->
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title th:text="#{app.title}">Thymeleaf課題</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.7;margin:2rem}
+    h1{font-size:2.25rem;margin:.25rem 0 1.25rem 0}
+    h2{font-size:1.5rem;margin:0 0 .75rem 0}
+    .muted{color:#6b7280;margin:.25rem 0 1.25rem 0}
+    form{display:flex;gap:.5rem;align-items:center}
+    input[type="text"]{padding:.5rem .75rem;border:1px solid #cbd5e1;border-radius:.5rem;min-width:16rem}
+    button{padding:.5rem .9rem;border:1px solid #cbd5e1;border-radius:.5rem;background:#f8fafc;cursor:pointer}
+    button:hover{background:#f1f5f9}
+    .prev{margin:.25rem 0 1rem 0}
+  </style>
+</head>
+<body>
+
+  <h1 th:text="#{app.title}">Thymeleaf課題</h1>
+  <h2 th:text="#{input.heading}">入力画面</h2>
+
+  <p class="muted" th:text="#{input.prompt}">値を入力してください。</p>
+
+  <!-- previous があれば前回値メッセージを表示＆入力欄にも入れておく -->
+  <p class="prev"
+     th:if="${previous != null and !#strings.isEmpty(previous)}"
+     th:text="#{input.previousMsg(${previous})}">
+    前回入力された値は「（サンプル）」でした。
+  </p>
+
+  <!-- 元コードの action="/confirm" を 仕様どおり /output（POST）に修正 -->
+  <form th:action="@{/output}" method="post">
+    <input type="text" name="val"
+           th:value="${previous != null} ? ${previous} : ''">
+    <button type="submit" th:text="#{input.submit}">送信</button>
+  </form>
+
+</body>
+</html>
